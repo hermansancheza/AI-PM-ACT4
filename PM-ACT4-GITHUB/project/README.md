@@ -5,9 +5,9 @@ Alumno: Herman Sánchez Aguilera — Matrícula AL07146662.
 
 ## 1. Descripción del proyecto
 
-Este repositorio documenta la implementación y comparación de **tres modelos preentrenados
-de Visión por Computadora** de Hugging Face Hub, aplicados a un caso de uso de **control de
-calidad automatizado en una línea de producción industrial** (piezas metálicas fundidas o
+Este repositorio documenta la implementación y comparación de 3 modelos preentrenados
+de Visión por Computadora de Hugging Face Hub, aplicados a un caso de uso de control de
+calidad automatizado en una línea de producción industrial (piezas metálicas fundidas o
 mecanizadas). El sistema clasifica imágenes de piezas en 4 categorías:
 
 | Clase | Descripción |
@@ -105,7 +105,7 @@ inspeccion-visual-industrial-cv/
 
 ## 5. Dataset
 
-Se utiliza un **dataset sintético generado programáticamente** (`src/dataset.py`), reproducible
+Se utiliza un dataset sintético generado programáticamente (`src/dataset.py`), reproducible
 mediante una semilla fija (`SEED = 42`), que simula 320 imágenes cenitales de piezas metálicas
 circulares (240 de entrenamiento, 80 de prueba; balanceadas entre las 4 clases). Esto garantiza
 que el proyecto sea 100% funcional sin depender de un dataset externo. El código incluye, como
@@ -122,16 +122,8 @@ Campos del dataset: `image` (PIL.Image RGB 224×224), `label` (int 0–3), `labe
 - **CLIP (zero-shot)** es útil únicamente como *baseline* rápido sin datos etiquetados, pero
   no alcanza el nivel de precisión necesario para producción (falló por completo en la clase
   `dent`).
-- Los resultados perfectos (1.000) de ViT-Base y ResNet-50 se obtuvieron sobre un **dataset
-  sintético**; antes de cualquier despliegue real se recomienda validar con imágenes reales de
+- Los resultados perfectos (1.000) de ViT-Base y ResNet-50 se obtuvieron sobre un dataset
+  sintético; antes de cualquier despliegue real se recomienda validar con imágenes reales de
   planta y establecer umbrales de aceptación (accuracy y F1 ≥ 0.95, latencia ≤ 50 ms) junto con
   monitoreo continuo ante degradación del desempeño (*drift*).
 
-El análisis completo (criterios de selección, trade-offs, ajuste mínimo, justificación del
-modelo recomendado, umbrales y riesgos) se documenta en el reporte técnico comparativo
-entregado como parte de la Actividad 4.
-
-## 7. Declaración de uso de IA
-
-Este proyecto utilizó herramientas de IA (Gemini y Grok) para brainstorming de riesgos e
-ideación de propuestas, según se documenta en el entregable Word de la Actividad 4.
