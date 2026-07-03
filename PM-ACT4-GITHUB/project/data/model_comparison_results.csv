@@ -1,0 +1,4 @@
+modelo,tarea,parametros_M,licencia,ajuste_realizado,accuracy,precision,recall,f1,latency_ms_mean,latency_ms_std
+CLIP ViT-B/32 (zero-shot),Zero-shot image classification,151.3,MIT,Ninguno (zero-shot puro),0.75,0.625,0.75,0.6667,16.0264,2.2309
+ViT-Base + linear probe,Image classification (linear probe),86.4,Apache 2.0,Cabeza lineal (Logistic Regression) sobre backbone congelado,1.0,1.0,1.0,1.0,20.8154,5.5392
+ResNet-50 + linear probe,Image classification (linear probe),23.5,Apache 2.0,Cabeza lineal (Logistic Regression) sobre backbone congelado,1.0,1.0,1.0,1.0,15.1425,4.74

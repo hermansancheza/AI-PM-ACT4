@@ -1,0 +1,12 @@
+transformers>=4.40
+accelerate
+datasets
+evaluate
+huggingface_hub
+scikit-learn
+matplotlib
+timm
+Pillow==11.1.0
+pandas==2.2.2
+torch
+numpy
